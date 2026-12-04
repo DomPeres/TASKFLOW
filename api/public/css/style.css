@@ -448,17 +448,34 @@ button:hover {
 
 .projects-grid li {
     min-width: 0;
+    list-style: none;
+}
+
+/* CARD CLICÁVEL */
+
+.projects-grid .project-link {
+    display: block;
+    width: 100%;
+    height: 100%;
     padding: 22px;
     background: var(--card);
     border: 1px solid var(--border);
     border-radius: 9px;
+    color: inherit;
+    text-decoration: none;
     transition: 0.2s;
+    cursor: pointer;
 }
 
-.projects-grid li:hover {
+.projects-grid .project-link:hover {
     background: var(--card-hover);
     border-color: #315276;
     transform: translateY(-2px);
+}
+
+.projects-grid .project-link:focus-visible {
+    outline: 2px solid #4b91d1;
+    outline-offset: 3px;
 }
 
 .projects-grid h3 {
@@ -557,5 +574,164 @@ button:hover {
 
     .login-container {
         padding: 29px 23px;
+    }
+}
+
+/* PROGRESSO E STATUS DOS PROJETOS */
+
+.project-status {
+    display: inline-block;
+    width: fit-content;
+    margin-top: 10px;
+    padding: 5px 9px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    color: var(--blue);
+    background: #14243A;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.project-status.status-concluido {
+    color: var(--success);
+    background: rgba(72, 185, 135, 0.08);
+    border-color: rgba(72, 185, 135, 0.25);
+}
+
+.project-status.status-arquivado {
+    color: var(--muted);
+    background: #151B25;
+}
+
+.project-progress {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 10px;
+    margin-top: 17px;
+}
+
+.project-progress-text {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.project-percentage {
+    color: #B8D3F1;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.progress-bar {
+    grid-column: 1 / -1;
+    width: 100%;
+    height: 7px;
+    overflow: hidden;
+    background: #1A2636;
+    border-radius: 10px;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #315F91, #6D9BCB);
+    border-radius: 10px;
+    transition: width 0.3s ease;
+}
+
+/* MODAL DE NOVO PROJETO */
+
+.project-dialog {
+    width: 90%;
+    max-width: 480px;
+    margin: auto;
+    padding: 28px;
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+.project-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(3px);
+}
+
+.dialog-header {
+    margin-bottom: 25px;
+}
+
+.dialog-header h2 {
+    margin-bottom: 8px;
+    color: #EAF0F8;
+    font-size: 20px;
+}
+
+.dialog-header p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.project-dialog form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.project-dialog input,
+.project-dialog textarea {
+    width: 100%;
+    padding: 13px;
+    margin-bottom: 8px;
+    background: #070B12;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    outline: none;
+    font: inherit;
+    resize: vertical;
+}
+
+.project-dialog input:focus,
+.project-dialog textarea:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(70, 115, 165, 0.15);
+}
+
+.project-dialog textarea::placeholder {
+    color: #566579;
+}
+
+.dialog-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.dialog-actions button {
+    margin-top: 0;
+    padding: 11px 16px;
+}
+
+.dialog-actions button:first-child {
+    background: #151D29;
+    border-color: var(--border);
+    color: #B8C5D5;
+}
+
+.dialog-actions button:first-child:hover {
+    background: #202C3B;
+}
+
+@media (max-width: 480px) {
+    .project-dialog {
+        padding: 22px;
+    }
+
+    .dialog-actions button {
+        padding: 11px 12px;
+        font-size: 12px;
     }
 }

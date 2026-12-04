@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow | Tarefas do projeto</title>
+
+    <link rel="stylesheet" href="css/tarefas.css">
+
+    <script src="js/utils.js" defer></script>
+    <script src="js/tarefas.js" defer></script>
+</head>
+<body>
+
+    <main class="tasks-page">
+
+        <header class="tasks-header">
+            <a href="index.html" class="back-link">
+                ← Voltar aos projetos
+            </a>
+
+            <span class="brand-name">TaskFlow</span>
+        </header>
+
+        <section class="project-heading">
+            <span class="eyebrow">GERENCIAMENTO DO PROJETO</span>
+
+            <h1 id="projeto-nome">Carregando projeto...</h1>
+
+            <p id="projeto-descricao">
+                Aguarde enquanto carregamos os dados.
+            </p>
+
+            <div class="project-summary">
+                <span id="resumo-tarefas">0 tarefas</span>
+                <span id="resumo-progresso">0% concluído</span>
+            </div>
+
+            <div class="progress-bar">
+                <div id="barra-progresso" class="progress-fill"></div>
+            </div>
+        </section>
+
+        <section class="tasks-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Tarefas</h2>
+                    <p>Organize e acompanhe as atividades deste projeto.</p>
+                </div>
+
+                <button type="button" id="abrir-modal-tarefa">
+                    + Nova tarefa
+                </button>
+            </div>
+
+            <div id="tarefas-mensagem" class="mensagem"></div>
+
+            <div id="lista-tarefas" class="tasks-list"></div>
+
+        </section>
+
+    </main>
+
+    <!-- Modal de nova tarefa -->
+    <dialog id="modal-tarefa" class="task-dialog">
+
+        <div class="dialog-header">
+            <h2>Nova tarefa</h2>
+            <p>Preencha os dados da atividade.</p>
+        </div>
+
+        <form id="form-nova-tarefa">
+
+            <label for="tarefa-titulo">Título</label>
+            <input
+                type="text"
+                id="tarefa-titulo"
+                maxlength="200"
+                placeholder="Digite o título da tarefa"
+                required
+            >
+
+            <label for="tarefa-descricao">Descrição</label>
+            <textarea
+                id="tarefa-descricao"
+                rows="3"
+                placeholder="Descreva a tarefa"
+            ></textarea>
+
+            <label for="tarefa-prioridade">Prioridade</label>
+            <select id="tarefa-prioridade">
+                <option value="baixa">Baixa</option>
+                <option value="media" selected>Média</option>
+                <option value="alta">Alta</option>
+            </select>
+
+            <label for="tarefa-data-inicio">Data de início</label>
+            <input type="date" id="tarefa-data-inicio">
+
+            <label for="tarefa-data-prazo">Data de prazo</label>
+            <input type="date" id="tarefa-data-prazo">
+
+            <div id="nova-tarefa-mensagem" class="mensagem"></div>
+
+            <div class="dialog-actions">
+                <button type="button" id="fechar-modal-tarefa">
+                    Cancelar
+                </button>
+
+                <button type="submit">
+                    Criar tarefa
+                </button>
+            </div>
+
+        </form>
+
+    </dialog>
+
+</body>
+</html>

@@ -40,23 +40,35 @@ class Project
     }
 
     public function listar(int $userId): array
-    {
-        $sql = "
-            SELECT id, nome, descricao, status, user_id,
-                   created_at, updated_at
-            FROM projects
-            WHERE user_id = :user_id
-            ORDER BY created_at DESC, id DESC
-        ";
+{
+    $sql = "
+        SELECT
+            p.id,
+            p.nome,
+            p.descricao,
+            p.status,
+            p.user_id,
+            p.created_at,
+            p.updated_at,
+            COUNT(t.id) AS total_tarefas,
+            COUNT(t.id) FILTER (
+                WHERE t.status = 'concluido'
+            ) AS tarefas_concluidas
+        FROM projects p
+        LEFT JOIN tasks t ON t.project_id = p.id
+        WHERE p.user_id = :user_id
+        GROUP BY p.id
+        ORDER BY p.created_at DESC, p.id DESC
+    ";
 
-        $stmt = $this->pdo->prepare($sql);
+    $stmt = $this->pdo->prepare($sql);
 
-        $stmt->execute([
-            'user_id' => $userId
-        ]);
+    $stmt->execute([
+        'user_id' => $userId
+    ]);
 
-        return $stmt->fetchAll(PDO::FETCH_ASSOC);
-    }
+    return $stmt->fetchAll(PDO::FETCH_ASSOC);
+}
 
     public function buscarPorId(int $id, int $userId): ?array
     {

@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TaskFlow | Gerenciamento de projetos</title>
     <link rel="stylesheet" href="css/style.css">
+    <script src="js/utils.js" defer></script>
     <script src="js/app.js" defer></script>
 </head>
 <body>
@@ -62,12 +63,12 @@
                 <span class="sidebar-label">MENU PRINCIPAL</span>
 
                 <nav class="sidebar-nav">
-                    <a href="#" class="nav-item active">
+                    <a href="#" class="nav-item active" id="nav-visao-geral">
                         <span class="nav-icon">◫</span>
                         Visão geral
                     </a>
 
-                    <a href="#projetos-lista" class="nav-item">
+                    <a href="#projetos-lista" class="nav-item" id="nav-projetos">
                         <span class="nav-icon">▤</span>
                         Projetos
                     </a>
@@ -91,6 +92,7 @@
                 <div>
                     <span class="breadcrumb">Workspace / Visão geral</span>
                 </div>
+
                 <div class="topbar-status">
                     <span class="status-dot"></span>
                     Sistema conectado
@@ -121,18 +123,62 @@
                 </article>
             </section>
 
-            <section class="projects-section">
+            <section class="projects-section" id="secao-projetos">
                 <div class="section-heading">
                     <div>
                         <h2>Seus projetos</h2>
                         <p>Visualize os projetos cadastrados na plataforma.</p>
                     </div>
+
+                    <button type="button" id="abrir-modal-projeto">
+                        + Novo projeto
+                    </button>
                 </div>
 
                 <div id="projetos-mensagem" class="mensagem"></div>
 
                 <ul id="projetos-lista" class="projects-grid"></ul>
             </section>
+
+            <!-- Modal de novo projeto -->
+            <dialog id="modal-projeto" class="project-dialog">
+                <div class="dialog-header">
+                    <h2>Novo projeto</h2>
+                    <p>Preencha os dados para cadastrar um projeto.</p>
+                </div>
+
+                <form id="form-novo-projeto">
+
+                    <label for="novo-projeto-nome">Nome do projeto</label>
+                    <input
+                        type="text"
+                        id="novo-projeto-nome"
+                        placeholder="Digite o nome do projeto"
+                        maxlength="100"
+                        required
+                    >
+
+                    <label for="novo-projeto-descricao">Descrição</label>
+                    <textarea
+                        id="novo-projeto-descricao"
+                        placeholder="Descreva o projeto"
+                        rows="4"
+                    ></textarea>
+
+                    <div id="novo-projeto-mensagem" class="mensagem"></div>
+
+                    <div class="dialog-actions">
+                        <button type="button" id="fechar-modal-projeto">
+                            Cancelar
+                        </button>
+
+                        <button type="submit">
+                            Criar projeto
+                        </button>
+                    </div>
+
+                </form>
+            </dialog>
 
         </main>
     </div>
